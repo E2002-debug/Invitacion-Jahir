@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Jahir 3 Años</title>
+  <style>
+    :root {
+      --rusteze-yellow: #f1b312;
+      --mcqueen-red: #d00f13;
+      --dark-bg: #0a0a0d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      background-color: var(--dark-bg);
+      color: #111116;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 380px;
+      height: 640px;
+      background-color: #000;
+      border: 3px solid var(--rusteze-yellow);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    .screen {
+      height: 100%;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Fondos */
+    #screen1 { background-image: url('2.png'); }
+    #screen2 { background-image: url('invitacion.png'); color: #ffffff; padding: 20px 15px; }
+    #screen3 { background-image: url('2.png'); }
+
+    .active {
+      display: flex !important;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ÁREA BLANCA */
+    .white-space-content {
+      background: transparent;
+      height: 60%;
+      width: 100%;
+      padding: 10px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      box-sizing: border-box;
+      z-index: 5;
+      position: relative;
+    }
+
+    /* CONTENEDOR DE GLOBOS QUE CUBRE TODO LO BLANCO */
+    .balloon-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 42px;
+      height: 52px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: floatUp 5s linear infinite;
+      box-shadow: inset -4px -4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+    }
+
+    /* Nudo del globo */
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid currentColor;
+    }
+
+    /* Hilo del globo */
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 1px;
+      height: 20px;
+      background: rgba(0,0,0,0.35);
+    }
+
+    /* Colores Exclusivos: Rojos y Negros */
+    .balloon.red { background: #e61c24; color: #e61c24; }
+    .balloon.black { background: #18181c; color: #18181c; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-380px) rotate(20deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* Efecto al tocar/explotar globo */
+    .balloon.pop {
+      transform: scale(1.8) !important;
+      opacity: 0 !important;
+    }
+
+    /* DISEÑO DE LA COPA PISTÓN (CSS) */
+    .piston-cup-wrapper {
+      margin: 0 auto;
+      animation: trophyFloat 2.5s ease-in-out infinite;
+    }
+
+    .piston-cup {
+      position: relative;
+      width: 55px;
+      height: 45px;
+      background: linear-gradient(135deg, #ffe066 0%, #f1b312 50%, #b88200 100%);
+      border-radius: 0 0 25px 25px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Asas de la Copa */
+    .piston-cup::before, .piston-cup::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 12px;
+      height: 22px;
+      border: 3px solid #f1b312;
+      border-radius: 10px 0 0 10px;
+    }
+    .piston-cup::before { left: -14px; }
+    .piston-cup::after { right: -14px; border-radius: 0 10px 10px 0; }
+
+    /* Detalle del Pistón Central */
+    .piston-icon {
+      width: 22px;
+      height: 18px;
+      background: #e61c24;
+      border: 2px solid #fff;
+      border-radius: 3px;
+      position: relative;
+    }
+    .piston-icon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 6px;
+      background: #fff;
+    }
+
+    /* Base del Trofeo */
+    .cup-base {
+      width: 35px;
+      height: 12px;
+      background: linear-gradient(135deg, #f1b312, #996d00);
+      margin: 0 auto;
+      border-radius: 2px;
+      border: 1px solid #fff;
+    }
+
+    .cup-pedestal {
+      width: 48px;
+      height: 14px;
+      background: #111;
+      margin: 0 auto;
+      border-radius: 3px;
+      border: 1px solid #f1b312;
+    }
+
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.05); }
+    }
+
+    /* ESTILO DE LETRAS 3D */
+    .title-red-3d {
+      color: #e61c24;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0;
+      line-height: 1.1;
+      text-shadow: 
+        -2px -2px 0 #fff,  
+         2px -2px 0 #fff,
+        -2px  2px 0 #fff,
+         2px  2px 0 #fff,
+         0px  4px 8px rgba(150, 0, 0, 0.8),
+         0px  6px 1px #900;
+    }
+
+    .subtitle-black-3d {
+      color: #000;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 6px 0 0 0;
+      text-shadow: 
+        -1.5px -1.5px 0 #fff,  
+         1.5px -1.5px 0 #fff,
+        -1.5px  1.5px 0 #fff,
+         1.5px  1.5px 0 #fff,
+         0px 3px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    /* BOTÓN INTERACTIVO CON FLECHA */
+    .arrow-btn {
+      background: linear-gradient(145deg, #f1b312, #d49a07);
+      color: #000;
+      border: 2px solid #fff;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 2px 2px rgba(255,255,255,0.6);
+      transition: transform 0.2s;
+      animation: pulseArrow 1.5s infinite;
+      text-decoration: none;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    .arrow-btn:active {
+      transform: scale(0.95);
+    }
+
+    .arrow-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .btn-maps {
+      background: #ffffff;
+      color: #111;
+      border: 2px solid #f1b312;
+      animation: none;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    @keyframes pulseArrow {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+
+    .track-content {
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(3px);
+      border: 2px solid var(--rusteze-yellow);
+      border-radius: 15px;
+      padding: 18px 15px;
+      margin-bottom: 5px;
+      width: 100%;
+      font-family: 'Trebuchet MS', sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .info-details {
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .info-details strong {
+      color: var(--rusteze-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- PANTALLA 1: INICIO -->
+    <div id="screen1" class="screen active">
+      <div class="balloon-container" id="balloons1"></div>
+
+      <div class="white-space-content">
+        <div>
+          <h2 class="title-red-3d">TE INVITO A UNA<br>NUEVA CARRERA</h2>
+          <h3 class="subtitle-black-3d">MI CUMPLEAÑOS</h3>
+        </div>
+
+        <button class="arrow-btn" onclick="nextScreen(2)">
+          <span>VER UBICACIÓN</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: UBICACIÓN -->
+    <div id="screen2" class="screen">
+      <div class="track-content">
+        <div class="info-details">
+          <p style="color:#fff; margin:4px 0;"><strong>Fecha:</strong> Martes, 4 de Agosto</p>
+          <p style="color:#fff; margin:4px 0;"><strong>Hora:</strong> 7:30 PM</p>
+          <p style="color:#fff; margin:4px 0;"><strong>Lugar:</strong> Los Pits</p>
+        </div>
+
+        <a href="https://maps.app.goo.gl/YvPBjGaHEsw42xmTA?g_st=ic" target="_blank" class="arrow-btn btn-maps">
+          <span>ABRIR GOOGLE MAPS</span>
+          <span class="arrow-icon">📍</span>
+        </a>
+
+        <button class="arrow-btn" onclick="nextScreen(3)" style="width: 100%;">
+          <span>CONTINUAR</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3: FINAL -->
+    <div id="screen3" class="screen">
+      <div class="balloon-container" id="balloons3"></div>
+
+      <div class="white-space-content">
+        <div>
+          <h2 class="title-red-3d" style="font-size: 2.1rem;">¡TE ESPERO!</h2>
+          <h3 class="subtitle-black-3d" style="font-size: 1rem; margin-top: 6px;">
+            ¡VAMOS POR ESA COPA PISTÓN!
+          </h3>
+        </div>
+        
+         <div class="white-space-content">
+        <!-- COPA PISTÓN ANIMADA -->
+        <div class="piston-cup-wrapper">
+          <div class="piston-cup">
+            <div class="piston-icon"></div>
+          </div>
+          <div class="cup-base"></div>
+          <div class="cup-pedestal"></div>
+        </div>
+
+        
+
+        <button class="arrow-btn" onclick="nextScreen(1)">
+          <span>INICIO</span>
+          <span class="arrow-icon">↺</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function nextScreen(screenNumber) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const targetScreen = document.getElementById('screen' + screenNumber);
+      targetScreen.classList.add('active');
+    }
+
+    function createBalloonElement(colors) {
+      const balloon = document.createElement('div');
+      const colorClass = colors[Math.floor(Math.random() * colors.length)];
+      balloon.className = `balloon ${colorClass}`;
+      balloon.style.left = Math.random() * 85 + 5 + '%';
+      
+      balloon.addEventListener('click', function() {
+        this.classList.add('pop');
+        setTimeout(() => this.remove(), 100);
+      });
+
+      return balloon;
+    }
+
+    function initBalloons(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const colors = ['red', 'black'];
+
+      // 1. Globos iniciales ya distribuidos por todo el espacio blanco desde el segundo 0
+      for (let i = 0; i < 8; i++) {
+        const balloon = createBalloonElement(colors);
+        const randomY = Math.random() * 320; // Repartidos en altura
+        balloon.style.bottom = randomY + 'px';
+        balloon.style.animationDuration = (Math.random() * 2 + 4) + 's';
+        container.appendChild(balloon);
+      }
+
+      // 2. Continuar creando nuevos globos desde abajo constantemente
+      setInterval(() => {
+        const balloon = createBalloonElement(colors);
+        balloon.style.bottom = '-70px';
+        balloon.style.animationDuration = (Math.random() * 2 + 4.5) + 's';
+        container.appendChild(balloon);
+
+        setTimeout(() => {
+          if (balloon.parentNode) balloon.remove();
+        }, 6500);
+      }, 700);
+    }
+
+    // Cargar globos rojos y negros en el área blanca
+    initBalloons('balloons1');
+    initBalloons('balloons3');
+  </script>
+
+</body>
+</html>
